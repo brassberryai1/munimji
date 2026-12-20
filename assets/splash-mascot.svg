@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" role="img" aria-label="MunimJi Mascot with Antique Wooden Accounting Box">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#D4A437" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#132242" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#070E1C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0C172D"/>
+      <stop offset="100%" stop-color="#050A14"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2B8"/>
+      <stop offset="45%" stop-color="#E4B747"/>
+      <stop offset="100%" stop-color="#9A6D14"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#936031"/>
+      <stop offset="50%" stop-color="#5B3517"/>
+      <stop offset="100%" stop-color="#351C09"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="460" rx="28" fill="url(#bg)"/>
+  <circle cx="180" cy="185" r="145" fill="url(#glow)"/>
+  <ellipse cx="180" cy="396" rx="108" ry="18" fill="#000" opacity="0.45"/>
+  <path d="M126 270 Q180 282 234 270 L246 364 Q180 384 114 364 Z" fill="#F4EFE1" stroke="#C9BFA5" stroke-width="2"/>
+  <path d="M174 276 Q180 326 184 372" stroke="#D7CEB6" stroke-width="4" fill="none"/>
+  <path d="M124 196 Q180 180 236 196 L246 278 Q180 294 114 278 Z" fill="#182C54" stroke="url(#gold)" stroke-width="3"/>
+  <line x1="180" y1="196" x2="180" y2="282" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="180" cy="144" r="44" fill="#F0BC91"/>
+  <path d="M132 130 Q126 88 180 82 Q234 88 228 130 Q180 112 132 130 Z" fill="#C93B2B" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M136 116 Q180 94 224 116" stroke="url(#gold)" stroke-width="4" fill="none"/>
+  <rect x="177" y="122" width="6" height="12" rx="2" fill="#E4B747"/>
+  <circle cx="163" cy="144" r="10" fill="none" stroke="#E4B747" stroke-width="3"/>
+  <circle cx="197" cy="144" r="10" fill="none" stroke="#E4B747" stroke-width="3"/>
+  <line x1="173" y1="144" x2="187" y2="144" stroke="#E4B747" stroke-width="2.5"/>
+  <circle cx="163" cy="144" r="3" fill="#2A1B12"/>
+  <circle cx="197" cy="144" r="3" fill="#2A1B12"/>
+  <path d="M161 164 Q180 156 199 164 Q190 172 180 165 Q170 172 161 164 Z" fill="#3B2A22"/>
+  <path d="M168 172 Q180 180 192 172" stroke="#7B3E28" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <rect x="96" y="294" width="168" height="92" rx="10" fill="url(#wood)" stroke="url(#gold)" stroke-width="4"/>
+  <rect x="90" y="280" width="180" height="24" rx="7" fill="#70421F" stroke="url(#gold)" stroke-width="4"/>
+  <rect x="108" y="302" width="12" height="76" rx="2" fill="url(#gold)" opacity="0.8"/>
+  <rect x="240" y="302" width="12" height="76" rx="2" fill="url(#gold)" opacity="0.8"/>
+  <rect x="118" y="314" width="28" height="24" rx="5" fill="url(#gold)" stroke="#351C09" stroke-width="2.5"/>
+  <circle cx="132" cy="324" r="4" fill="#0B1324"/>
+  <circle cx="204" cy="340" r="21" fill="#0B1324" stroke="url(#gold)" stroke-width="3"/>
+  <text x="204" y="346" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#F5D77A">MJ</text>
+  <text x="160" y="432" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="34" fill="url(#gold)">Munim</text>
+  <g transform="translate(232, 434) rotate(12)">
+    <text x="0" y="0" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="24" fill="#FBE59D">जी</text>
+  </g>
+</svg>

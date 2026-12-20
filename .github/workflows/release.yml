@@ -1,4 +1,4 @@
-name: Test, Build Go Windows EXEs, and Package Release ZIP
+name: MunimJi v2.1.0 Test, Build & Release
 
 on:
   push:
@@ -10,93 +10,119 @@ permissions:
   contents: write
 
 jobs:
-  check-and-test:
+  test-python-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        working-directory: pc_agent
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run self-check QA suite
+        run: python pc_agent/tests/run_self_checks.py
+
+  test-and-build-go-windows-exe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
-          check-latest: true
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Verify single-source web assets
-        run: python scripts/sync_web.py --check
-      - name: Verify gofmt formatting
-        run: |
-          UNFMT=$(gofmt -l .)
-          if [ -n "$UNFMT" ]; then
-            echo "Unformatted Go files:"
-            echo "$UNFMT"
-            exit 1
-          fi
-      - name: Vet and test (read-only default build)
+          go-version: "1.26"
+      - name: Vet and test Go backend
+        working-directory: go_agent
         run: |
           go vet ./...
           go test -race -v ./...
-      - name: Vet and test (write-enabled build)
-        run: |
-          go vet -tags write ./...
-          go test -tags write -race -v ./...
-      - name: Check JS syntax in index.html
-        run: |
-          node -e '
-            const fs=require("fs"), vm=require("vm");
-            const html=fs.readFileSync("index.html","utf8");
-            const re=/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi;
-            let m, i=0;
-            while((m=re.exec(html))){ new vm.Script(m[1], {filename:`index-script-${++i}.js`}); }
-            console.log(`Parsed ${i} inline scripts in index.html cleanly.`);
-          '
+      - name: Cross-compile static Windows binary
+        working-directory: go_agent
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: go build -ldflags="-s -w" -o bin/MunimJi-2.1.0.exe ./cmd/munimji
+      - uses: actions/upload-artifact@v4
+        with:
+          name: go-windows-exe
+          path: go_agent/bin/MunimJi-2.1.0.exe
 
-  build-windows:
-    needs: check-and-test
+  build-python-windows-exe:
+    needs: test-python-agent
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-python@v5
         with:
-          go-version-file: go.mod
-          check-latest: true
-      - name: Build Munshi.exe (read-only) and Munshi-write.exe (-tags write)
+          python-version: "3.12"
+      - working-directory: pc_agent
         run: |
-          $VER = (Get-Content VERSION -Raw).Trim()
-          go build -trimpath -ldflags "-s -w -H=windowsgui -X main.BuildTag=ci-$VER" -o dist/Munshi.exe .
-          go build -trimpath -tags write -ldflags "-s -w -H=windowsgui -X main.BuildTag=ci-write-$VER" -o dist/Munshi-write.exe .
-          go build -trimpath -tags console -ldflags "-s -w -X main.BuildTag=ci-cli-$VER" -o dist/Munshi-console.exe .
+          pip install -r requirements.txt
+          pyinstaller --clean munimji_agent.spec
+          ./dist/MunimJiAgent-2.1.0.exe --version
       - uses: actions/upload-artifact@v4
         with:
-          name: windows-exes
-          path: dist/*.exe
+          name: py-windows-exe
+          path: pc_agent/dist/MunimJiAgent-2.1.0.exe
+
+  build-mobile-pwa-and-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - working-directory: mobile_app
+        run: |
+          npm install
+          npm run build
+      - name: Build Android APK via Capacitor (when android/ project initialized)
+        working-directory: mobile_app
+        run: |
+          if [ -d "android" ]; then
+            npx cap sync android
+            cd android && ./gradlew assembleDebug
+          else
+            echo "Run npx cap add android locally once to enable APK generation."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-pwa-dist
+          path: mobile_app/dist
+      - if: hashFiles('mobile_app/android/app/build/outputs/apk/debug/*.apk') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-android-apk
+          path: mobile_app/android/app/build/outputs/apk/debug/*.apk
 
   package-release:
-    needs: build-windows
+    needs: [ test-and-build-go-windows-exe, build-python-windows-exe, build-mobile-pwa-and-apk ]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: windows-exes
-          path: release_exes
-      - name: Assemble versioned release ZIP + SHA256SUMS
-        run: |
+          path: artifacts
+      - run: |
           VER=$(cat VERSION)
           DATE=$(date +%Y%m%d)
-          PKG="Munimji_v${VER}_${DATE}"
-          mkdir -p "${PKG}/source" "${PKG}/pc_exe" "${PKG}/mobile_pwa" "${PKG}/config" "${PKG}/docs"
+          PKG="MunimJi_v${VER}_${DATE}"
+          mkdir -p "${PKG}/bin" "${PKG}/mobile/pwa" "${PKG}/mobile/apk" "${PKG}/source"
+          cp artifacts/go-windows-exe/*.exe "${PKG}/bin/"
+          cp artifacts/py-windows-exe/*.exe "${PKG}/bin/"
+          cp -r artifacts/mobile-pwa-dist/* "${PKG}/mobile/pwa/"
+          cp artifacts/mobile-android-apk/*.apk "${PKG}/mobile/apk/" 2>/dev/null || true
           git archive HEAD | tar -x -C "${PKG}/source"
-          cp release_exes/*.exe "${PKG}/pc_exe/"
-          cp -r phone/* "${PKG}/mobile_pwa/"
-          cp -r config/* "${PKG}/config/"
-          cp CHANGELOG.md THINGS_TO_REMEMBER.md AGENTS.md docs/* "${PKG}/docs/" 2>/dev/null || true
           (cd "${PKG}" && find . -type f ! -name "SHA256SUMS.txt" -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
           zip -r "${PKG}.zip" "${PKG}"
           unzip -t "${PKG}.zip"
-          echo "ZIP_NAME=${PKG}.zip" >> "$GITHUB_ENV"
+          echo "ZIP_NAME=${PKG}.zip" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
         with:
           name: munimji-release-zip

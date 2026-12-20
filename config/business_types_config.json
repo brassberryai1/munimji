@@ -1,1706 +1,734 @@
 {
-  "schema_version": "2.0.0",
-  "updated_date": "2026-12-19",
-  "statutory_note": "GST REG-01 activity and constitution tags align with FORM GST REG-01 as revised by Notification 05/2026-Central Tax (effective 1 Nov 2026). Tax rates, thresholds, RCM, TDS/TCS, and composition eligibility vary by turnover, state, and notifications; always make rates editable per item/ledger and verify current applicability with a CA.",
-  "default_company_preset": "trading_wholesale_spices",
-  "supports_multi_activity_hybrid": true,
-  "legal_constitutions": [
+  "config_version": "2.1.0",
+  "default_preset": "spice_wholesale_trading",
+  "hybrid_activity_modes": [
     {
-      "id": "proprietorship",
-      "label": "Proprietorship"
+      "id": "trading",
+      "label": "Goods Trading (Buy/Sell)",
+      "enables": [
+        "inventory",
+        "hsn_gst",
+        "stock_summary",
+        "purchase_sales_reg"
+      ]
     },
     {
-      "id": "partnership",
-      "label": "Partnership Firm"
+      "id": "manufacturing",
+      "label": "Manufacturing / Processing",
+      "enables": [
+        "bom",
+        "yield_loss",
+        "wip_valuation",
+        "godown_transfer"
+      ]
     },
     {
-      "id": "huf",
-      "label": "Hindu Undivided Family (HUF)"
+      "id": "service",
+      "label": "Services / Rental / GTA",
+      "enables": [
+        "sac_gst",
+        "recurring_billing",
+        "tds_tracking",
+        "cost_centers"
+      ]
     },
     {
-      "id": "opc",
-      "label": "One Person Company (OPC)",
-      "reg01_note": "Separate category added effective 1 Nov 2026"
+      "id": "brokerage",
+      "label": "Brokerage / Commission (Dalali)",
+      "enables": [
+        "broker_ledger",
+        "sauda_book",
+        "freight_pass_through"
+      ]
     },
     {
-      "id": "private_limited",
-      "label": "Private Limited Company"
-    },
-    {
-      "id": "public_limited",
-      "label": "Public Limited Company"
-    },
-    {
-      "id": "llp",
-      "label": "Limited Liability Partnership (LLP)",
-      "reg01_note": "Requires DIN of designated partners"
-    },
-    {
-      "id": "trust",
-      "label": "Trust / Charitable Trust"
-    },
-    {
-      "id": "society_club_aop_boi",
-      "label": "Society / Club / AOP / BOI"
-    },
-    {
-      "id": "cooperative_society",
-      "label": "Co-operative Society"
-    },
-    {
-      "id": "govt_local_statutory",
-      "label": "Government Dept / Local Authority / Statutory Body"
-    },
-    {
-      "id": "foreign_entity",
-      "label": "Foreign Company / Foreign LLP"
+      "id": "export_import",
+      "label": "Export / Import (LUT / FX)",
+      "enables": [
+        "fx_rates",
+        "shipping_bill",
+        "lut_zero_rated"
+      ]
     }
   ],
-  "gst_registration_categories": [
+  "presets": [
     {
-      "id": "regular",
-      "label": "Regular Taxpayer (Goods / Services / Both)",
-      "invoice_title": "Tax Invoice",
-      "itc_allowed": true,
-      "gstr1_enabled": true
+      "id": "spice_wholesale_trading",
+      "name": "Wholesale Spice & Black Pepper Trading",
+      "category": "Trading",
+      "default_hsn_sac": "0904",
+      "default_gst_rate_pct": 5,
+      "units": [
+        "bag",
+        "kg",
+        "qtl"
+      ],
+      "recommended_udfs": [
+        "itemmarka",
+        "ShWeightLess",
+        "ShWeightLessT",
+        "Lessperkgmaster",
+        "TDLFREIGHT",
+        "despatchthroughName",
+        "despatchtDestName",
+        "BasicFinalDestination",
+        "EIBuyercityname"
+      ],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": false,
+        "brokerage_dalali": true
+      },
+      "summary": "Bags, Marka, Weight-Less, Freight & Dalali"
     },
     {
-      "id": "composition",
-      "label": "Composition Scheme (Sec 10)",
-      "invoice_title": "Bill of Supply",
-      "itc_allowed": false,
-      "gstr1_enabled": false,
-      "note": "Uses CMP-08 / GSTR-4; verify eligibility and rates with CA (no inter-state outward supply of goods)."
+      "id": "kirana_retail",
+      "name": "Kirana & General Provision Store",
+      "category": "Retail",
+      "default_hsn_sac": "2106",
+      "default_gst_rate_pct": 5,
+      "units": [
+        "pcs",
+        "kg",
+        "pkt"
+      ],
+      "recommended_udfs": [],
+      "features": {
+        "inventory": false,
+        "freight_dispatch": false,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "Fast POS & daily cash/UPI drawer"
     },
     {
-      "id": "unregistered_exempt",
-      "label": "Unregistered / Exempt Supplier",
-      "invoice_title": "Bill / Invoice",
-      "itc_allowed": false,
-      "gstr1_enabled": false
+      "id": "textile_garment",
+      "name": "Textile, Saree & Garment Trading",
+      "category": "Trading",
+      "default_hsn_sac": "5407",
+      "default_gst_rate_pct": 5,
+      "units": [
+        "mtr",
+        "pcs",
+        "bale"
+      ],
+      "recommended_udfs": [
+        "Vmeter",
+        "VmeterTotal",
+        "IsMultiMeterDetail"
+      ],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": false,
+        "brokerage_dalali": true
+      },
+      "summary": "Meter/roll measurement & bale tracking"
     },
     {
-      "id": "casual_nrtp",
-      "label": "Casual Taxable Person / Non-Resident Taxable Person",
-      "invoice_title": "Tax Invoice",
-      "itc_allowed": true,
-      "gstr1_enabled": true
+      "id": "commodity_broker_dalali",
+      "name": "Commodity Broker / Dalali Agency",
+      "category": "Brokerage",
+      "default_hsn_sac": "9983",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "bag",
+        "qtl",
+        "lot"
+      ],
+      "recommended_udfs": [
+        "TDLFREIGHT",
+        "itemmarka"
+      ],
+      "features": {
+        "inventory": false,
+        "freight_dispatch": false,
+        "services_billing": false,
+        "brokerage_dalali": true
+      },
+      "summary": "Commission bills, sauda register & brokerage"
     },
     {
-      "id": "sez_unit_developer",
-      "label": "SEZ Unit / SEZ Developer",
-      "invoice_title": "Tax Invoice",
-      "itc_allowed": true,
-      "gstr1_enabled": true,
-      "extra_field": "sez_entity_id"
+      "id": "agri_mandi_arhtiya",
+      "name": "Agri Mandi / Kachha-Pakka Arhtiya",
+      "category": "Trading",
+      "default_hsn_sac": "0713",
+      "default_gst_rate_pct": 0,
+      "units": [
+        "bag",
+        "qtl",
+        "kg"
+      ],
+      "recommended_udfs": [
+        "ShWeightLess",
+        "TDLFREIGHT",
+        "itemmarka"
+      ],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": false,
+        "brokerage_dalali": true
+      },
+      "summary": "Mandis, bardana, weight-less & farmer patti"
     },
     {
-      "id": "ecommerce_operator_9_5",
-      "label": "E-Commerce Operator (incl. Sec 9(5))",
-      "invoice_title": "Tax Invoice",
-      "itc_allowed": true,
-      "gstr1_enabled": true
+      "id": "pharma_distributor",
+      "name": "Pharma & Medical Wholesale Distributor",
+      "category": "Trading",
+      "default_hsn_sac": "3004",
+      "default_gst_rate_pct": 12,
+      "units": [
+        "box",
+        "strip",
+        "btl"
+      ],
+      "recommended_udfs": [],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": false,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "Batch, expiry, MRP & schedule-H tracking"
     },
     {
-      "id": "isd",
-      "label": "Input Service Distributor (ISD)",
-      "invoice_title": "ISD Invoice",
-      "itc_allowed": true,
-      "gstr1_enabled": false
+      "id": "hardware_sanitary",
+      "name": "Hardware, Paint & Sanitaryware",
+      "category": "Trading",
+      "default_hsn_sac": "8302",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "pcs",
+        "box",
+        "set"
+      ],
+      "recommended_udfs": [],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": false,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "Brand SKU catalog & site delivery challans"
     },
     {
-      "id": "eou_stp_ehtp",
-      "label": "EOU / STP / EHTP / Bonded Warehouse",
-      "invoice_title": "Tax Invoice / Export Invoice",
-      "itc_allowed": true,
-      "gstr1_enabled": true
+      "id": "electronics_mobile",
+      "name": "Electronics, Mobile & Appliances",
+      "category": "Retail",
+      "default_hsn_sac": "8517",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "nos",
+        "set"
+      ],
+      "recommended_udfs": [],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": false,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "IMEI/serial tracking & warranty records"
     },
     {
-      "id": "tds_tcs_deductor",
-      "label": "TDS / TCS Deductor-Collector (Sec 51 / 52)",
-      "invoice_title": "Certificate / Statement",
-      "itc_allowed": false,
-      "gstr1_enabled": false
-    }
-  ],
-  "gst_reg01_activity_tags": [
-    "Factory / Manufacturing",
-    "Wholesale Business",
-    "Retail Business",
-    "Warehouse / Depot",
-    "Bonded Warehouse",
-    "Supplier of Services",
-    "Office / Sale Office",
-    "Leasing Business",
-    "Renting / Leasing of Immovable Property",
-    "Renting / Hiring of Motor Vehicles, Vessels, or Aircraft",
-    "Co-working Space",
-    "Health & Fitness Club",
-    "Recipient of Goods or Services",
-    "EOU / STP / EHTP",
-    "Works Contract",
-    "SEZ Unit / SEZ Developer",
-    "Import / Export (AEO / IEC)",
-    "Input Service Distributor (ISD)",
-    "E-Commerce Operator",
-    "Others"
-  ],
-  "industry_profiles": [
-    {
-      "id": "manufacturing_general",
-      "group": "Manufacturing & Production",
-      "label": "General Manufacturing / Factory",
-      "reg01_tags": [
-        "Factory / Manufacturing",
-        "Wholesale Business",
-        "Warehouse / Depot"
+      "id": "jewellery_bullion",
+      "name": "Jewellery, Gold & Bullion",
+      "category": "Trading",
+      "default_hsn_sac": "7113",
+      "default_gst_rate_pct": 3,
+      "units": [
+        "gm",
+        "kg",
+        "pcs"
       ],
-      "inventory_mode": "raw_wip_finished_bom",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Manufacturing Journal",
-        "Stock Journal",
-        "Delivery Note",
-        "Receipt Note",
-        "Purchase Order",
-        "Sales Order",
-        "Material In",
-        "Material Out"
+      "recommended_udfs": [
+        "ShWeightLess"
       ],
-      "modules": [
-        "bom_recipes",
-        "production_orders",
-        "scrap_byproduct",
-        "multi_godown",
-        "eway_bill",
-        "einvoice",
-        "factory_reg_meta",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "manufacturing_cost_sheet",
-        "bom_variance",
-        "yield_wastage",
-        "raw_material_consumption",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "gst_tax_invoice_a4",
-        "delivery_challan_a4",
-        "production_slip",
-        "purchase_order_a4",
-        "ledger_pdf"
-      ]
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "Gross/net weight, wastage & making charges"
     },
     {
-      "id": "manufacturing_food_spice_processing",
-      "group": "Manufacturing & Production",
-      "label": "Food, Spice Processing & Packaging",
-      "reg01_tags": [
-        "Factory / Manufacturing",
-        "Wholesale Business",
-        "Warehouse / Depot"
+      "id": "auto_parts_service",
+      "name": "Auto Parts & Workshop Service",
+      "category": "Hybrid",
+      "default_hsn_sac": "8708",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "pcs",
+        "set",
+        "hr"
       ],
-      "inventory_mode": "batch_expiry_weight_loss_bom",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Manufacturing Journal",
-        "Stock Journal",
-        "Delivery Note",
-        "Purchase Order",
-        "Sales Order"
-      ],
-      "modules": [
-        "bom_recipes",
-        "batch_mfg_expiry",
-        "weight_moisture_loss",
-        "bag_lot_marka",
-        "fssai_license_meta",
-        "multi_godown",
-        "eway_bill",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "batch_expiry_alert",
-        "process_loss_report",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "gst_tax_invoice_a4",
-        "gst_tax_invoice_a5",
-        "batch_label",
-        "ledger_pdf"
-      ]
+      "recommended_udfs": [],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": false,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "Parts sales + workshop labour billing"
     },
     {
-      "id": "manufacturing_textile_garment",
-      "group": "Manufacturing & Production",
-      "label": "Textile, Yarn, Weaving & Garment Mill",
-      "reg01_tags": [
-        "Factory / Manufacturing",
-        "Wholesale Business"
+      "id": "fmcg_distributor",
+      "name": "FMCG & Packaged Foods Distributor",
+      "category": "Trading",
+      "default_hsn_sac": "1905",
+      "default_gst_rate_pct": 12,
+      "units": [
+        "case",
+        "pcs",
+        "ctn"
       ],
-      "inventory_mode": "dual_unit_meter_pcs_shade_lot",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Manufacturing Journal",
-        "Stock Journal",
-        "Material Out",
-        "Material In",
-        "Delivery Note",
-        "Sales Order"
-      ],
-      "modules": [
-        "dual_unit_meter_kg",
-        "shade_design_lot",
-        "job_work_itc04",
-        "bale_taka_packing",
-        "eway_bill",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "taka_meter_register",
-        "itc04_jobwork",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "gst_tax_invoice_a4",
-        "packing_slip",
-        "jobwork_challan",
-        "ledger_pdf"
-      ]
+      "recommended_udfs": [],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": false,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "Scheme discount, beat-wise aging & van sales"
     },
     {
-      "id": "job_work_processing",
-      "group": "Manufacturing & Production",
-      "label": "Job Work / Contract Processing",
-      "reg01_tags": [
-        "Factory / Manufacturing",
-        "Supplier of Services"
+      "id": "steel_iron_trading",
+      "name": "Steel, TMT & Iron Trading",
+      "category": "Trading",
+      "default_hsn_sac": "7214",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "mt",
+        "kg",
+        "pcs"
       ],
-      "inventory_mode": "party_material_challan_tracking",
-      "tax_code_default": "SAC_HSN_BOTH",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Material In",
-        "Material Out",
-        "Delivery Note"
+      "recommended_udfs": [
+        "TDLFREIGHT",
+        "ShWeightLess"
       ],
-      "modules": [
-        "job_work_itc04",
-        "process_loss_tracking",
-        "party_stock_ledger",
-        "tds_194c_tracker",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "itc04_jobwork",
-        "party_material_balance",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "jobwork_invoice_sac_a4",
-        "jobwork_challan",
-        "ledger_pdf"
-      ]
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "Weighbridge slip, freight & tonnage"
     },
     {
-      "id": "trading_wholesale_general",
-      "group": "Trading, Distribution & Wholesale/Retail",
-      "label": "Wholesale Trading / Distribution",
-      "reg01_tags": [
-        "Wholesale Business",
-        "Warehouse / Depot",
-        "Office / Sale Office"
+      "id": "cement_building_mat",
+      "name": "Cement, Sand & Building Materials",
+      "category": "Trading",
+      "default_hsn_sac": "2523",
+      "default_gst_rate_pct": 28,
+      "units": [
+        "bag",
+        "mt",
+        "cft"
       ],
-      "inventory_mode": "multi_godown_sku_batch",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Delivery Note",
-        "Receipt Note",
-        "Purchase Order",
-        "Sales Order",
-        "Stock Journal"
+      "recommended_udfs": [
+        "TDLFREIGHT",
+        "despatchthroughName"
       ],
-      "modules": [
-        "multi_godown",
-        "price_levels",
-        "credit_limit_alerts",
-        "last_selling_price_memory",
-        "eway_bill",
-        "einvoice",
-        "broker_dalali",
-        "upi_qr",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "sales_register",
-        "purchase_register",
-        "gross_margin_item",
-        "hsn_summary",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "gst_tax_invoice_a4",
-        "gst_tax_invoice_a5",
-        "delivery_challan_a4",
-        "ledger_pdf"
-      ]
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "Site-wise dispatch & truck freight"
     },
     {
-      "id": "trading_wholesale_spices",
-      "group": "Trading, Distribution & Wholesale/Retail",
-      "label": "Wholesale Spice & Agri-Commodity Trading (Spice House Default)",
-      "is_spice_house_default": true,
-      "reg01_tags": [
-        "Wholesale Business",
-        "Warehouse / Depot"
+      "id": "timber_plywood",
+      "name": "Timber, Plywood & Laminates",
+      "category": "Trading",
+      "default_hsn_sac": "4412",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "sqft",
+        "sheet",
+        "cft"
       ],
-      "inventory_mode": "bag_lot_marka_weight_less",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Delivery Note",
-        "Receipt Note",
-        "Purchase Order",
-        "Sales Order",
-        "Stock Journal"
+      "recommended_udfs": [
+        "Vmeter",
+        "VmeterTotal"
       ],
-      "modules": [
-        "spicehouse_21_udfs",
-        "bag_lot_marka",
-        "weight_moisture_loss",
-        "broker_dalali",
-        "freight_despatch",
-        "multi_godown",
-        "last_selling_price_memory",
-        "credit_limit_alerts",
-        "eway_bill",
-        "einvoice",
-        "upi_qr",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "sales_register",
-        "purchase_register",
-        "dalali_brokerage_summary",
-        "weight_loss_register",
-        "citywise_party_report",
-        "hsn_summary",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "spicehouse_ots_invoice_a4",
-        "gst_tax_invoice_a5",
-        "thermal_80mm",
-        "ledger_pdf"
-      ],
-      "udf_registry_ref": "config/udf_registry_seed.json",
-      "typical_gst_note": "Spices commonly use 5% GST depending on HSN and packaged/unbranded status; always read item-level GST rate from Tally."
+      "features": {
+        "inventory": true,
+        "freight_dispatch": false,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "Dimension CFT/SqFt billing & carpenter commission"
     },
     {
-      "id": "trading_retail_pos",
-      "group": "Trading, Distribution & Wholesale/Retail",
-      "label": "Retail Shop / Kirana / Supermarket / POS",
-      "reg01_tags": [
-        "Retail Business"
+      "id": "paper_printing",
+      "name": "Paper Trading & Commercial Printing",
+      "category": "Hybrid",
+      "default_hsn_sac": "4802",
+      "default_gst_rate_pct": 12,
+      "units": [
+        "ream",
+        "kg",
+        "sheet"
       ],
-      "inventory_mode": "barcode_mrp_pos",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Stock Journal"
+      "recommended_udfs": [
+        "ShWeightLess"
       ],
-      "modules": [
-        "barcode_scanner",
-        "pos_quick_bill",
-        "mrp_discount",
-        "cash_shift_zreport",
-        "loyalty_customer_phone",
-        "upi_qr",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "cash_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "pos_daily_zreport",
-        "b2c_hsn_summary",
-        "gstr1"
-      ],
-      "print_templates": [
-        "thermal_80mm",
-        "thermal_58mm",
-        "gst_tax_invoice_a5",
-        "gst_tax_invoice_a4"
-      ]
+      "features": {
+        "inventory": true,
+        "freight_dispatch": false,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "GSM/size sheet stock + job printing"
     },
     {
-      "id": "trading_fmcg_distributor",
-      "group": "Trading, Distribution & Wholesale/Retail",
-      "label": "FMCG Distributor / C&F Agent / Super Stockist",
-      "reg01_tags": [
-        "Wholesale Business",
-        "Warehouse / Depot"
+      "id": "plastic_packaging",
+      "name": "Plastic, Polymer & Packaging Material",
+      "category": "Manufacturing",
+      "default_hsn_sac": "3923",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "kg",
+        "roll",
+        "pcs"
       ],
-      "inventory_mode": "batch_mrp_free_qty_scheme",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Delivery Note",
-        "Sales Order",
-        "Purchase Order"
+      "recommended_udfs": [
+        "ShWeightLess"
       ],
-      "modules": [
-        "scheme_free_qty",
-        "beat_route_collection",
-        "salesman_commission",
-        "batch_mfg_expiry",
-        "multi_godown",
-        "eway_bill",
-        "einvoice",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "beat_collection_report",
-        "salesman_incentive",
-        "company_claim_report",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "gst_tax_invoice_a4",
-        "beat_loading_sheet",
-        "ledger_pdf"
-      ]
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "Granule BOM, wastage & roll output"
     },
     {
-      "id": "trading_commission_broker_dalali",
-      "group": "Trading, Distribution & Wholesale/Retail",
-      "label": "Commission Agent / Broker / Dalali / Mandi Adhat",
-      "reg01_tags": [
-        "Wholesale Business",
-        "Supplier of Services",
-        "Office / Sale Office"
+      "id": "chemical_industrial",
+      "name": "Chemicals, Dyes & Industrial Solvents",
+      "category": "Trading",
+      "default_hsn_sac": "2902",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "ltr",
+        "kg",
+        "drum"
       ],
-      "inventory_mode": "optional_consignment_lots",
-      "tax_code_default": "SAC_HSN_BOTH",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
+      "recommended_udfs": [
+        "TDLFREIGHT",
+        "itemmarka"
       ],
-      "modules": [
-        "broker_dalali",
-        "kaccha_pakka_adhat",
-        "mandi_cess_apmc",
-        "settlement_patti",
-        "tds_194h_tracker",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "dalali_brokerage_summary",
-        "party_patti_settlement",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "commission_invoice_a4",
-        "settlement_patti_pdf",
-        "ledger_pdf"
-      ]
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "Drum/lot tracking, COA & hazardous freight"
     },
     {
-      "id": "ecommerce_online_seller",
-      "group": "Trading, Distribution & Wholesale/Retail",
-      "label": "E-Commerce / Online Marketplace Seller & Dropshipper",
-      "reg01_tags": [
-        "Retail Business",
-        "Wholesale Business",
-        "E-Commerce Operator"
+      "id": "dairy_cold_chain",
+      "name": "Dairy, Milk & Cold Chain Products",
+      "category": "Trading",
+      "default_hsn_sac": "0401",
+      "default_gst_rate_pct": 5,
+      "units": [
+        "ltr",
+        "crate",
+        "kg"
       ],
-      "inventory_mode": "multi_warehouse_sku_marketplace",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
-      ],
-      "modules": [
-        "marketplace_csv_import",
-        "tcs_sec52_recon",
-        "rto_return_tracker",
-        "rule14b_warehouse_meta",
-        "sku_margin_fees",
-        "eway_bill",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "marketplace_settlement",
-        "statewise_b2cs",
-        "tcs_recon",
-        "gstr1"
-      ],
-      "print_templates": [
-        "gst_tax_invoice_a4",
-        "shipping_label_4x6",
-        "ledger_pdf"
-      ]
+      "recommended_udfs": [],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": false,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "Route sheet, crate deposit & daily perishables"
     },
     {
-      "id": "export_import_exim",
-      "group": "Trading, Distribution & Wholesale/Retail",
-      "label": "Export / Import (EXIM) & Merchant Exporter",
-      "reg01_tags": [
-        "Import / Export (AEO / IEC)",
-        "Wholesale Business",
-        "Bonded Warehouse"
+      "id": "rice_flour_dal_mill",
+      "name": "Rice, Flour, Oil & Dal Mill",
+      "category": "Manufacturing",
+      "default_hsn_sac": "1006",
+      "default_gst_rate_pct": 5,
+      "units": [
+        "bag",
+        "qtl",
+        "kg"
       ],
-      "inventory_mode": "multi_godown_batch_container",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Delivery Note",
-        "Purchase Order",
-        "Sales Order"
+      "recommended_udfs": [
+        "ShWeightLess",
+        "ShWeightLessT",
+        "itemmarka",
+        "TDLFREIGHT"
       ],
-      "modules": [
-        "multicurrency_forex",
-        "iec_lut_aeo_meta",
-        "shipping_bill_boe",
-        "landed_cost_allocation",
-        "eway_bill",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "export_register_lut",
-        "forex_gain_loss",
-        "gstr1_exp_table6a",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "export_commercial_invoice",
-        "packing_list_exim",
-        "gst_tax_invoice_a4",
-        "ledger_pdf"
-      ]
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": true,
+        "brokerage_dalali": true
+      },
+      "summary": "Raw-to-finished milling yield & gunny bags"
     },
     {
-      "id": "services_general",
-      "group": "Services & Professionals",
-      "label": "General Service Provider",
-      "reg01_tags": [
-        "Supplier of Services",
-        "Office / Sale Office"
+      "id": "tea_coffee_estate",
+      "name": "Tea, Coffee & Plantation Trading",
+      "category": "Trading",
+      "default_hsn_sac": "0902",
+      "default_gst_rate_pct": 5,
+      "units": [
+        "chest",
+        "kg",
+        "bag"
       ],
-      "inventory_mode": "none_service_only",
-      "tax_code_default": "SAC",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
+      "recommended_udfs": [
+        "itemmarka",
+        "ShWeightLess",
+        "TDLFREIGHT"
       ],
-      "modules": [
-        "sac_service_catalog",
-        "recurring_invoices",
-        "milestone_retainer",
-        "tds_receivable_payable",
-        "rcm_expense_check",
-        "upi_qr",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "service_register_sac",
-        "tds_26as_recon",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "service_tax_invoice_a4",
-        "receipt_voucher_pdf",
-        "ledger_pdf"
-      ]
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": false,
+        "brokerage_dalali": true
+      },
+      "summary": "Auction lot, chest marka & garden grades"
     },
     {
-      "id": "services_it_saas_digital",
-      "group": "Services & Professionals",
-      "label": "IT / Software / SaaS / Digital Agency",
-      "reg01_tags": [
-        "Supplier of Services",
-        "EOU / STP / EHTP",
-        "Office / Sale Office"
+      "id": "restaurant_cafe",
+      "name": "Restaurant, Cafe & Sweet Shop",
+      "category": "Hospitality",
+      "default_hsn_sac": "9963",
+      "default_gst_rate_pct": 5,
+      "units": [
+        "plate",
+        "kg",
+        "pcs"
       ],
-      "inventory_mode": "none_service_only",
-      "tax_code_default": "SAC",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
-      ],
-      "modules": [
-        "project_timesheet",
-        "recurring_saas_billing",
-        "multicurrency_forex",
-        "export_lut_firc",
-        "deferred_revenue",
-        "tds_receivable_payable",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "project_profitability",
-        "mrr_subscription_summary",
-        "export_service_lut",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "service_tax_invoice_a4",
-        "export_service_invoice_usd",
-        "ledger_pdf"
-      ]
+      "recommended_udfs": [],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": false,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "Daily Z-report, recipe costing & food aggregator reconciliation"
     },
     {
-      "id": "services_professional_firm",
-      "group": "Services & Professionals",
-      "label": "Professional Firm (CA / Legal / Architect / Consultant)",
-      "reg01_tags": [
-        "Supplier of Services",
-        "Office / Sale Office"
+      "id": "hotel_hospitality",
+      "name": "Hotel, Lodge & Banquet Services",
+      "category": "Hospitality",
+      "default_hsn_sac": "9963",
+      "default_gst_rate_pct": 12,
+      "units": [
+        "room",
+        "night",
+        "pax"
       ],
-      "inventory_mode": "none_service_only",
-      "tax_code_default": "SAC",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
-      ],
-      "modules": [
-        "client_engagement_id",
-        "pure_agent_reimbursement",
-        "retainer_trust_ledger",
-        "tds_194j_tracker",
-        "recurring_invoices",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "engagement_billing",
-        "tds_26as_recon",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "professional_fee_bill_a4",
-        "receipt_voucher_pdf",
-        "ledger_pdf"
-      ]
+      "recommended_udfs": [],
+      "features": {
+        "inventory": false,
+        "freight_dispatch": false,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "Room tariff slabs, banquet advances & GST"
     },
     {
-      "id": "services_repair_maintenance_amc",
-      "group": "Services & Professionals",
-      "label": "Repair, Servicing, AMC & Field Service",
-      "reg01_tags": [
-        "Supplier of Services",
-        "Retail Business"
+      "id": "logistics_transport",
+      "name": "Logistics, Freight & GTA Transport",
+      "category": "Service",
+      "default_hsn_sac": "9965",
+      "default_gst_rate_pct": 5,
+      "units": [
+        "trip",
+        "mt",
+        "pkg"
       ],
-      "inventory_mode": "spare_parts_plus_labour",
-      "tax_code_default": "SAC_HSN_BOTH",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Stock Journal"
+      "recommended_udfs": [
+        "TDLFREIGHT",
+        "despatchthroughName",
+        "despatchtDestName"
       ],
-      "modules": [
-        "job_card_ticket",
-        "amc_warranty_tracker",
-        "serial_imei_tracking",
-        "technician_log",
-        "upi_qr",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "amc_renewal_due",
-        "job_card_status",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "job_card_invoice_a4",
-        "thermal_80mm",
-        "ledger_pdf"
-      ]
+      "features": {
+        "inventory": false,
+        "freight_dispatch": true,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "LR/bilty, truck hire, RCM GST & diesel"
     },
     {
-      "id": "services_co_working_office",
-      "group": "Services & Professionals",
-      "label": "Co-Working Space / Business Center / Shared Office",
-      "reg01_tags": [
-        "Co-working Space",
-        "Supplier of Services",
-        "Renting / Leasing of Immovable Property"
+      "id": "construction_contract",
+      "name": "Civil Construction & EPC Contracting",
+      "category": "Service",
+      "default_hsn_sac": "9954",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "sqft",
+        "cum",
+        "job"
       ],
-      "inventory_mode": "none_service_only",
-      "tax_code_default": "SAC",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
-      ],
-      "modules": [
-        "seat_cabin_roster",
-        "recurring_invoices",
-        "utility_cam_pass_through",
-        "security_deposit_ledger",
-        "tds_194i_tracker",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "occupancy_seat_report",
-        "deposit_liability",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "service_tax_invoice_a4",
-        "receipt_voucher_pdf",
-        "ledger_pdf"
-      ]
+      "recommended_udfs": [],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": false,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "RA bills, retention money, TDS & site cost centers"
     },
     {
-      "id": "rental_immovable_property",
-      "group": "Real Estate, Rental & Infrastructure",
-      "label": "Property Rental / Leasing (Commercial & Residential Landlord)",
-      "reg01_tags": [
-        "Renting / Leasing of Immovable Property",
-        "Leasing Business"
+      "id": "manufacturing_discrete",
+      "name": "Discrete Engineering & Machinery Mfg",
+      "category": "Manufacturing",
+      "default_hsn_sac": "8479",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "nos",
+        "set",
+        "kg"
       ],
-      "inventory_mode": "none_property_unit_master",
-      "tax_code_default": "SAC",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
-      ],
-      "modules": [
-        "property_unit_tenant_master",
-        "lease_escalation_alerts",
-        "recurring_rent_billing",
-        "security_deposit_ledger",
-        "cam_electricity_reimb",
-        "tds_194i_194ib_tracker",
-        "commercial_vs_residential_gst",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "rent_roll_register",
-        "tenant_arrears_aging",
-        "lease_expiry_alerts",
-        "property_tax_expense",
-        "tds_194i_summary",
-        "gstr1"
-      ],
-      "print_templates": [
-        "rent_tax_invoice_a4",
-        "rent_receipt_exempt",
-        "ledger_pdf"
-      ]
+      "recommended_udfs": [],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "Multi-level BOM, WIP & job-work challans"
     },
     {
-      "id": "construction_works_contract",
-      "group": "Real Estate, Rental & Infrastructure",
-      "label": "Construction / Civil Contractor / Works Contract",
-      "reg01_tags": [
-        "Works Contract",
-        "Supplier of Services"
+      "id": "manufacturing_process",
+      "name": "Process Manufacturing & Blending",
+      "category": "Manufacturing",
+      "default_hsn_sac": "2103",
+      "default_gst_rate_pct": 12,
+      "units": [
+        "batch",
+        "kg",
+        "ltr"
       ],
-      "inventory_mode": "site_cost_center_materials",
-      "tax_code_default": "SAC_HSN_BOTH",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Stock Journal",
-        "Delivery Note",
-        "Purchase Order"
+      "recommended_udfs": [
+        "ShWeightLess",
+        "itemmarka"
       ],
-      "modules": [
-        "site_cost_centers",
-        "boq_ra_bills",
-        "retention_mobilization_adv",
-        "subcontractor_tds_194c",
-        "site_labour_muster",
-        "eway_bill",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "site_wise_pnl",
-        "ra_bill_retention_ledger",
-        "contractor_tds_summary",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "ra_bill_works_contract_a4",
-        "purchase_order_a4",
-        "ledger_pdf"
-      ]
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "Batch yield, blending loss & QC tags"
     },
     {
-      "id": "real_estate_developer_builder",
-      "group": "Real Estate, Rental & Infrastructure",
-      "label": "Real Estate Developer / Builder / Promoter",
-      "reg01_tags": [
-        "Works Contract",
-        "Renting / Leasing of Immovable Property"
+      "id": "ca_legal_professional",
+      "name": "CA, Legal & Advisory Practice",
+      "category": "Service",
+      "default_hsn_sac": "9982",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "hr",
+        "retainer",
+        "case"
       ],
-      "inventory_mode": "project_tower_flat_wip",
-      "tax_code_default": "SAC",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Purchase Order"
-      ],
-      "modules": [
-        "project_tower_unit_inventory",
-        "buyer_milestone_schedule",
-        "rera_escrow_split",
-        "cancellation_forfeiture",
-        "broker_commission",
-        "tds_194c_194ia",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "project_wip_cost",
-        "flat_booking_collection",
-        "rera_fund_utilization",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "demand_letter_flat_a4",
-        "allotment_receipt_a4",
-        "ledger_pdf"
-      ]
+      "recommended_udfs": [],
+      "features": {
+        "inventory": false,
+        "freight_dispatch": false,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "Client retainers, out-of-pocket & TDS receivable"
     },
     {
-      "id": "transport_logistics_gta",
-      "group": "Transport, Logistics & Hospitality",
-      "label": "Transport / Logistics / GTA / Fleet Operator",
-      "reg01_tags": [
-        "Supplier of Services",
-        "Renting / Hiring of Motor Vehicles, Vessels, or Aircraft"
+      "id": "it_software_services",
+      "name": "IT, SaaS & Software Services",
+      "category": "Service",
+      "default_hsn_sac": "9983",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "hr",
+        "month",
+        "proj"
       ],
-      "inventory_mode": "none_fleet_vehicle_cost_center",
-      "tax_code_default": "SAC",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
-      ],
-      "modules": [
-        "lr_bilty_consignment",
-        "vehicle_trip_fuel_pnl",
-        "gta_rcm_vs_forward_flag",
-        "eway_bill_part_b",
-        "driver_advance_settlement",
-        "tds_194c_tracker",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "lr_consignment_register",
-        "vehicle_profitability",
-        "driver_advance_ledger",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "lr_bilty_copy",
-        "freight_bill_gta_a4",
-        "ledger_pdf"
-      ]
+      "recommended_udfs": [],
+      "features": {
+        "inventory": false,
+        "freight_dispatch": false,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "Milestone billing, LUT export & recurring invoices"
     },
     {
-      "id": "vehicle_equipment_rental",
-      "group": "Transport, Logistics & Hospitality",
-      "label": "Vehicle / Machinery / Equipment Hiring & Leasing",
-      "reg01_tags": [
-        "Renting / Hiring of Motor Vehicles, Vessels, or Aircraft",
-        "Leasing Business"
+      "id": "ecommerce_d2c",
+      "name": "E-Commerce & D2C Marketplace Seller",
+      "category": "Retail",
+      "default_hsn_sac": "6205",
+      "default_gst_rate_pct": 12,
+      "units": [
+        "pcs",
+        "pack"
       ],
-      "inventory_mode": "asset_unit_serial_master",
-      "tax_code_default": "SAC",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
-      ],
-      "modules": [
-        "asset_fleet_log",
-        "hourly_km_day_billing",
-        "ev_5_vs_18_rate_flag",
-        "security_deposit_ledger",
-        "maintenance_expense_link",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "asset_utilization_roi",
-        "deposit_liability",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "rental_tax_invoice_a4",
-        "trip_log_sheet",
-        "ledger_pdf"
-      ]
+      "recommended_udfs": [],
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "Marketplace settlement, TCS/TDS & returns"
     },
     {
-      "id": "hospitality_restaurant_hotel",
-      "group": "Transport, Logistics & Hospitality",
-      "label": "Restaurant / Cafe / Bakery / Catering / Hotel / Resort",
-      "reg01_tags": [
-        "Supplier of Services",
-        "Retail Business"
+      "id": "export_import_house",
+      "name": "Export / Import Trading House",
+      "category": "Trading",
+      "default_hsn_sac": "0904",
+      "default_gst_rate_pct": 0,
+      "units": [
+        "kg",
+        "mt",
+        "ctn"
       ],
-      "inventory_mode": "recipe_kitchen_consumption",
-      "tax_code_default": "SAC_HSN_BOTH",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Stock Journal"
+      "recommended_udfs": [
+        "itemmarka",
+        "BasicShippedBy",
+        "BasicShippedDEST",
+        "BasicFinalDestination"
       ],
-      "modules": [
-        "kot_table_takeaway",
-        "recipe_food_cost",
-        "aggregator_payout_recon",
-        "room_tariff_gst_slabs",
-        "sec9_5_delivery_split",
-        "same_line_itc_flag",
-        "upi_qr",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "cash_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "aggregator_settlement",
-        "food_cost_variance",
-        "room_occupancy",
-        "gstr1"
-      ],
-      "print_templates": [
-        "thermal_80mm",
-        "hotel_folio_a4",
-        "catering_invoice_a4"
-      ]
+      "features": {
+        "inventory": true,
+        "freight_dispatch": true,
+        "services_billing": false,
+        "brokerage_dalali": false
+      },
+      "summary": "LUT/IGST refund, shipping bill & multi-currency"
     },
     {
-      "id": "healthcare_pharma_medical",
-      "group": "Healthcare, Education & Non-Profit",
-      "label": "Pharmacy / Chemist / Medical Wholesale & Distributor",
-      "reg01_tags": [
-        "Retail Business",
-        "Wholesale Business"
+      "id": "real_estate_rental",
+      "name": "Real Estate, Rental & HUF Property",
+      "category": "Service",
+      "default_hsn_sac": "9972",
+      "default_gst_rate_pct": 18,
+      "units": [
+        "month",
+        "sqft",
+        "unit"
       ],
-      "inventory_mode": "batch_expiry_mrp_ptr_schedule_h",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Purchase Order"
-      ],
-      "modules": [
-        "drug_license_meta",
-        "batch_mfg_expiry",
-        "near_expiry_alerts",
-        "salt_composition_search",
-        "schedule_h_h1_register",
-        "barcode_scanner",
-        "upi_qr",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "expiry_return_report",
-        "schedule_h_register",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "pharma_invoice_a5",
-        "thermal_80mm",
-        "gst_tax_invoice_a4",
-        "ledger_pdf"
-      ]
-    },
-    {
-      "id": "healthcare_clinic_hospital_lab",
-      "group": "Healthcare, Education & Non-Profit",
-      "label": "Clinic / Hospital / Diagnostic Lab",
-      "reg01_tags": [
-        "Supplier of Services",
-        "Retail Business"
-      ],
-      "inventory_mode": "consumables_optional_pharmacy",
-      "tax_code_default": "SAC_HSN_BOTH",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
-      ],
-      "modules": [
-        "patient_opd_ipd_billing",
-        "exempt_vs_taxable_split",
-        "doctor_payout_share",
-        "tpa_insurance_receivable",
-        "upi_qr",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "cash_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "doctor_commission_report",
-        "exempt_vs_taxable_sales",
-        "outstanding_aging",
-        "gstr1"
-      ],
-      "print_templates": [
-        "medical_bill_a4",
-        "lab_receipt_a5",
-        "ledger_pdf"
-      ]
-    },
-    {
-      "id": "education_coaching_institute",
-      "group": "Healthcare, Education & Non-Profit",
-      "label": "School / College / Coaching Class / Training Institute",
-      "reg01_tags": [
-        "Supplier of Services"
-      ],
-      "inventory_mode": "none_optional_books_kits",
-      "tax_code_default": "SAC",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
-      ],
-      "modules": [
-        "student_batch_fee_plan",
-        "installment_dues_alert",
-        "exempt_edu_vs_taxable_coaching",
-        "scholarship_discount",
-        "upi_qr",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "cash_book",
-        "ledger",
-        "trial_balance",
-        "income_expenditure",
-        "balance_sheet",
-        "student_fee_dues",
-        "batch_collection_summary",
-        "gstr1"
-      ],
-      "print_templates": [
-        "fee_receipt_a5",
-        "service_tax_invoice_a4",
-        "ledger_pdf"
-      ]
-    },
-    {
-      "id": "trust_ngo_society_club",
-      "group": "Healthcare, Education & Non-Profit",
-      "label": "Trust / NGO / Section 8 / Society / Club",
-      "reg01_tags": [
-        "Others",
-        "Supplier of Services"
-      ],
-      "inventory_mode": "none_service_only",
-      "tax_code_default": "SAC",
-      "vouchers_enabled": [
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Sales",
-        "Purchase",
-        "Debit Note",
-        "Credit Note"
-      ],
-      "modules": [
-        "fund_corpus_accounting",
-        "donation_80g_12a_receipt",
-        "grant_utilization_tracker",
-        "member_subscription_dues",
-        "event_budget_cost_center",
-        "upi_qr",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "cash_book",
-        "ledger",
-        "trial_balance",
-        "receipts_and_payments",
-        "income_expenditure",
-        "balance_sheet",
-        "donor_80g_register",
-        "member_dues_report",
-        "event_pnl"
-      ],
-      "print_templates": [
-        "donation_receipt_80g_a5",
-        "member_bill_a4",
-        "ledger_pdf"
-      ]
-    },
-    {
-      "id": "jewellery_bullion_gems",
-      "group": "Specialized Verticals",
-      "label": "Gems, Jewellery & Bullion",
-      "reg01_tags": [
-        "Retail Business",
-        "Wholesale Business",
-        "Factory / Manufacturing"
-      ],
-      "inventory_mode": "weight_purity_touch_huid",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Stock Journal",
-        "Manufacturing Journal"
-      ],
-      "modules": [
-        "gross_net_fine_weight",
-        "karat_purity_wastage",
-        "making_charges_split",
-        "old_gold_exchange_rcm",
-        "huid_hallmark_tag",
-        "karigar_issue_receive",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "metal_weight_balance",
-        "karigar_outstanding",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "jewellery_tax_invoice_a4",
-        "approval_memo_a5",
-        "ledger_pdf"
-      ]
-    },
-    {
-      "id": "automobile_dealer_workshop",
-      "group": "Specialized Verticals",
-      "label": "Automobile Dealership / Spare Parts / Service Garage",
-      "reg01_tags": [
-        "Retail Business",
-        "Supplier of Services",
-        "Wholesale Business"
-      ],
-      "inventory_mode": "serial_vin_chassis_plus_parts",
-      "tax_code_default": "HSN_SAC_BOTH",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Stock Journal",
-        "Purchase Order"
-      ],
-      "modules": [
-        "vin_chassis_engine_serial",
-        "rto_insurance_pass_through",
-        "job_card_ticket",
-        "warranty_amc_tracker",
-        "barcode_scanner",
-        "eway_bill",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "vehicle_serial_register",
-        "job_card_status",
-        "gstr1",
-        "outstanding_aging"
-      ],
-      "print_templates": [
-        "vehicle_sale_invoice_a4",
-        "job_card_invoice_a4",
-        "ledger_pdf"
-      ]
-    },
-    {
-      "id": "agriculture_dairy_farm",
-      "group": "Specialized Verticals",
-      "label": "Agriculture / Agri-Input / Dairy / Poultry / Nursery",
-      "reg01_tags": [
-        "Wholesale Business",
-        "Retail Business",
-        "Factory / Manufacturing"
-      ],
-      "inventory_mode": "crop_batch_fat_snf_weight",
-      "tax_code_default": "HSN",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note",
-        "Stock Journal",
-        "Manufacturing Journal"
-      ],
-      "modules": [
-        "crop_season_cost_center",
-        "exempt_produce_vs_taxable_input",
-        "dairy_fat_snf_collection",
-        "cold_storage_rent",
-        "farmer_purchase_voucher",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "ledger",
-        "trial_balance",
-        "trading",
-        "pnl",
-        "balance_sheet",
-        "stock_summary",
-        "season_crop_pnl",
-        "farmer_payable_register",
-        "gstr1"
-      ],
-      "print_templates": [
-        "gst_tax_invoice_a4",
-        "farmer_purchase_slip_a5",
-        "ledger_pdf"
-      ]
-    },
-    {
-      "id": "health_fitness_salon_wellness",
-      "group": "Specialized Verticals",
-      "label": "Health & Fitness Club / Gym / Salon / Spa",
-      "reg01_tags": [
-        "Health & Fitness Club",
-        "Supplier of Services",
-        "Retail Business"
-      ],
-      "inventory_mode": "retail_products_optional",
-      "tax_code_default": "SAC_HSN_BOTH",
-      "vouchers_enabled": [
-        "Sales",
-        "Purchase",
-        "Receipt",
-        "Payment",
-        "Contra",
-        "Journal",
-        "Debit Note",
-        "Credit Note"
-      ],
-      "modules": [
-        "membership_package_validity",
-        "staff_trainer_commission",
-        "recurring_renewals",
-        "consumables_stock",
-        "upi_qr",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "day_book",
-        "cash_book",
-        "ledger",
-        "trial_balance",
-        "pnl",
-        "balance_sheet",
-        "membership_expiry_report",
-        "staff_commission_report",
-        "gstr1"
-      ],
-      "print_templates": [
-        "service_tax_invoice_a4",
-        "thermal_80mm",
-        "ledger_pdf"
-      ]
-    },
-    {
-      "id": "custom_hybrid_multi_business",
-      "group": "Specialized Verticals",
-      "label": "Hybrid / Custom Multi-Business (Combine Any 2+ Profiles)",
-      "reg01_tags": [
-        "Others"
-      ],
-      "inventory_mode": "configurable_per_company",
-      "tax_code_default": "SAC_HSN_BOTH",
-      "vouchers_enabled": [
-        "ALL_TOGGLEABLE"
-      ],
-      "modules": [
-        "feature_flag_manager",
-        "multi_profile_merger",
-        "custom_udf_mapper",
-        "ocr_purchase",
-        "brs"
-      ],
-      "reports": [
-        "ALL_TOGGLEABLE"
-      ],
-      "print_templates": [
-        "ALL_TOGGLEABLE"
-      ],
-      "note": "Union of vouchers, modules, reports, and print layouts from all selected profiles; e.g., Manufacturing + Wholesale Trading + Services, or Spice Trading + Property Rental."
+      "recommended_udfs": [],
+      "features": {
+        "inventory": false,
+        "freight_dispatch": false,
+        "services_billing": true,
+        "brokerage_dalali": false
+      },
+      "summary": "Monthly rent schedule, CAM, security deposit & TDS 194-I"
     }
   ]
 }

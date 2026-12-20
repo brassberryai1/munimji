@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function userRole(companyId) {
+      return get(/databases/$(database)/documents/companies/$(companyId)/allowed_users/$(request.auth.uid)).data.role;
+    }
+    function isAllowed(companyId) {
+      return isSignedIn() && exists(/databases/$(database)/documents/companies/$(companyId)/allowed_users/$(request.auth.uid));
+    }
+    function isOwner(companyId) {
+      return isAllowed(companyId) && userRole(companyId) == 'owner';
+    }
+    function isPcAgent(companyId) {
+      return isAllowed(companyId) && userRole(companyId) == 'pc_agent';
+    }
+
+    // Default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /companies/{companyId} {
+      allow read: if isAllowed(companyId);
+      allow write: if false;
+
+      match /allowed_users/{uid} {
+        allow read: if isSignedIn() && request.auth.uid == uid;
+        allow write: if false; // Manage via Firebase Admin SDK / Console only
+      }
+
+      match /meta/{docId} {
+        allow read: if isAllowed(companyId);
+        allow write: if isPcAgent(companyId);
+      }
+
+      match /reports_snapshots/{snapshotId} {
+        allow read: if isAllowed(companyId);
+        allow write: if isPcAgent(companyId);
+      }
+
+      match /masters/{docId} {
+        allow read: if isAllowed(companyId);
+        allow write: if isPcAgent(companyId);
+      }
+
+      match /vouchers/{voucherGuid} {
+        allow read: if isAllowed(companyId);
+        allow write: if isPcAgent(companyId);
+      }
+
+      // Mandatory two-phase gate: Mobile can ONLY create MOBILE_DRAFT / PC_PENDING.
+      // Only PC Agent (or Admin SDK) may transition to TALLY_IMPORTED / TALLY_ERROR.
+      match /staging_vouchers/{clientTxId} {
+        allow read: if isAllowed(companyId);
+        allow create: if isOwner(companyId)
+          && request.resource.data.status in ['MOBILE_DRAFT', 'PC_PENDING']
+          && request.resource.data.createdBy == request.auth.uid;
+        allow update: if (
+            isOwner(companyId)
+            && resource.data.status in ['MOBILE_DRAFT', 'PC_PENDING']
+            && request.resource.data.status in ['MOBILE_DRAFT', 'PC_PENDING', 'OWNER_APPROVED', 'REJECTED']
+          ) || isPcAgent(companyId);
+        allow delete: if false;
+      }
+
+      match /scanned_docs/{docId} {
+        allow read: if isAllowed(companyId);
+        allow create: if isOwner(companyId) || isPcAgent(companyId);
+        allow update: if isPcAgent(companyId);
+        allow delete: if false;
+      }
+
+      match /sync_audit/{logId} {
+        allow read: if isOwner(companyId) || isPcAgent(companyId);
+        allow write: if isPcAgent(companyId);
+      }
+    }
+  }
+}

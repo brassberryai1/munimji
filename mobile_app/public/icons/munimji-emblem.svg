@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MunimJi Gold Emblem">
+  <defs>
+    <radialGradient id="navyBg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#17284B"/>
+      <stop offset="70%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#060B16"/>
+    </radialGradient>
+    <linearGradient id="goldRing" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFF0B3"/>
+      <stop offset="30%" stop-color="#E5BA4E"/>
+      <stop offset="65%" stop-color="#B8861E"/>
+      <stop offset="100%" stop-color="#F6D87B"/>
+    </linearGradient>
+    <linearGradient id="goldInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9E396"/>
+      <stop offset="50%" stop-color="#D4A437"/>
+      <stop offset="100%" stop-color="#8C6212"/>
+    </linearGradient>
+    <linearGradient id="woodTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5A2B"/>
+      <stop offset="55%" stop-color="#5B3416"/>
+      <stop offset="100%" stop-color="#3A1F0C"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#navyBg)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#goldRing)" stroke-width="18"/>
+  <circle cx="256" cy="256" r="170" fill="#0B1427" stroke="url(#goldInner)" stroke-width="4" stroke-dasharray="10 6"/>
+  <rect x="176" y="232" width="160" height="106" rx="12" fill="url(#woodTop)" stroke="url(#goldRing)" stroke-width="6"/>
+  <rect x="176" y="218" width="160" height="28" rx="8" fill="#6F411E" stroke="url(#goldRing)" stroke-width="5"/>
+  <rect x="236" y="246" width="40" height="32" rx="6" fill="url(#goldRing)" stroke="#3A1F0C" stroke-width="3"/>
+  <circle cx="256" cy="260" r="6" fill="#0B1324"/>
+  <rect x="253" y="264" width="6" height="9" rx="2" fill="#0B1324"/>
+  <rect x="182" y="248" width="14" height="82" rx="3" fill="url(#goldInner)" opacity="0.85"/>
+  <rect x="316" y="248" width="14" height="82" rx="3" fill="url(#goldInner)" opacity="0.85"/>
+  <text x="256" y="186" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="60" fill="url(#goldRing)" letter-spacing="1">Munim</text>
+  <g transform="translate(292, 198) rotate(8)">
+    <text x="0" y="0" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-weight="bold" font-size="38" fill="#F9E396">जी</text>
+  </g>
+</svg>

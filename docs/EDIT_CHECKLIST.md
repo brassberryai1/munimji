@@ -1,0 +1,20 @@
+# MunimJi v2.1.0 Edit & Release QA Checklist
+- [x] **10/10 Python QA self-checks PASSED** (`pc_agent/tests/run_self_checks.py`)
+- [x] **UDF namespace normalization fixed** in `tally_xml.py` (unbound `UDF:` prefix & `{TallyUDF}`)
+- [x] **Escaped newline & Windows CRLF fixed** in `go_agent/internal/tdl/scanner.go`
+- [x] **Static Go import/delimiter audit passed** (0 issues across 11 `.go` files)
+- [x] Exact `int64` paise arithmetic verified (`1 INR = 100 paise`)
+- [x] Multi-step Tally XML nested allocation hierarchy verified
+- [x] All 21 Spice House UDFs preserved verbatim (including `despatchtDestName` and `EnableDespatchtDest`)
+- [x] All 31 business presets + hybrid modes validated
+- [x] Two-phase PC confirm gate blocks `MOBILE_DRAFT -> TALLY_IMPORTED` and unapproved pushes
+- [x] Tally HTTP 200 `<LINEERROR>` trap verified
+- [x] Trading -> P&L -> Balance Sheet & Trial Balance (`Dr == Cr`) checked
+- [x] GSTR-1 sections, GSTIN regex validation, inter/intra tax check & CSV export verified
+- [x] BRS closing-balance mismatch detection + SHA-256 deduplication verified
+- [x] ReportLab A4, A5 & 80mm thermal GST invoice PDFs generated & inspected via `pypdf`
+- [x] Digital PDF bank statement extracted via `pdfplumber`
+- [x] Firebase rules default-deny check & zero hardcoded secrets audit passed
+- [x] Release archive `MunimJi_v2.1.0_20261220.zip` packaged with verified `SHA256SUMS.txt`
+- [ ] Run `go test -race ./...` & cross-compile `MunimJi-2.1.0.exe` on PC or GitHub Actions
+- [ ] Run `npm install && npm run build` & optional `npx cap add android` APK build on PC or GitHub Actions

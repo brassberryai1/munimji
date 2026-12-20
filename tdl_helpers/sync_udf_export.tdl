@@ -1,0 +1,24 @@
+; MunimJi v2.1.0 Read-Only UDF Export Helper TDL
+; Auto-generated for Spice House custom UDF discovery & XML sync.
+; Safe read-only collection exposing exact UDF spellings without altering [System: UDF] indices.
+
+[Collection: MunimJiVouchersWithUDF]
+    Type        : Voucher
+    Fetch       : Date, VoucherNumber, VoucherTypeName, PartyLedgerName, GUID, RemoteID, AlterID, MasterID, Narration, Reference
+    Fetch       : TDLFREIGHT, ShGrandTotal, ShWeightLess, ShWeightLessT, VmeterTotal, IsMultiMeterDetail
+    Fetch       : despatchthroughName, despatchtDestName, BasicShippedBy, BasicShippedBy1, BasicShippedDEST, BasicFinalDestination
+    Fetch       : EnableDespatchthrough, EnableDespatchtDest, EIBuyercityname, OTSCustomizedFormat
+    Fetch       : AllLedgerEntries.LedgerName, AllLedgerEntries.Amount, AllLedgerEntries.IsDeemedPositive
+    Fetch       : AllInventoryEntries.StockItemName, AllInventoryEntries.BilledQty, AllInventoryEntries.ActualQty
+    Fetch       : AllInventoryEntries.Rate, AllInventoryEntries.Amount, AllInventoryEntries.itemmarka
+    Fetch       : AllInventoryEntries.ShWeightLess, AllInventoryEntries.Vmeter
+
+[Collection: MunimJiLedgersWithUDF]
+    Type        : Ledger
+    Fetch       : Name, Parent, GUID, AlterID, OpeningBalance, ClosingBalance, PartyGSTIN, StateName, CountryName
+    Fetch       : Citynamestorage, TMFldBal
+
+[Collection: MunimJiStockItemsWithUDF]
+    Type        : StockItem
+    Fetch       : Name, Parent, GUID, AlterID, BaseUnits, ClosingBalance, ClosingValue, HSNCode
+    Fetch       : Lessperkgmaster, itemmarka

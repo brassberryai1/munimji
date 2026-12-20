@@ -1,0 +1,61 @@
+# Secrets & credentials (NEVER commit these)
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Local databases, Tally data, backups, and audit logs
+*.db
+*.sqlite
+*.sqlite3
+logs/
+backups/
+tally_backups/
+*.900
+*.tsf
+real_data/
+samples_private/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.spec.bak
+
+# Go
+bin/
+*.exe
+
+# Node / Mobile / Capacitor
+node_modules/
+mobile_app/dist/
+mobile_app/android/app/build/
+mobile_app/android/.gradle/
+.firebase/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Munimji local runtime data
+private/
+fy_shards/
+xml_audit/
+hisab-data.json
+voucher-cache.json
+written-vouchers.json
+business-profile.json
+*.zip

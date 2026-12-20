@@ -1,0 +1,27 @@
+{
+  "firestore": {
+    "rules": "config/firestore.rules.template"
+  },
+  "storage": {
+    "rules": "config/storage.rules.template"
+  },
+  "hosting": {
+    "public": "pages",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "/sw.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ]
+  }
+}

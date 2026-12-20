@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.role;
+    }
+
+    function isOwner() {
+      return isSignedIn() && userRole() == 'owner';
+    }
+
+    function isPcAgent() {
+      return isSignedIn() && userRole() == 'pc_agent';
+    }
+
+    function isViewerOrAbove() {
+      return isSignedIn() && userRole() in ['owner', 'pc_agent', 'viewer'];
+    }
+
+    // Default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Allow users to read only their own role record
+    match /allowed_users/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow write: if false; // Manage via Firebase Console or Admin SDK only
+    }
+
+    // Company synced data (read-only for mobile; writes from PC Admin SDK or pc_agent)
+    match /companies/{companyId} {
+      allow read: if isViewerOrAbove();
+      allow write: if isPcAgent();
+
+      // meta/info stores company bounds + businessProfile (owner may update businessProfile only)
+      match /meta/{docId} {
+        allow read: if isViewerOrAbove();
+        allow write: if isPcAgent();
+        allow update: if isOwner()
+                      && docId == 'info'
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['businessProfile']);
+      }
+
+      match /masters/{docId=**} {
+        allow read: if isViewerOrAbove();
+        allow write: if isPcAgent();
+      }
+
+      match /reports_snapshots/{docId} {
+        allow read: if isViewerOrAbove();
+        allow write: if isPcAgent();
+      }
+
+      match /vouchers/{voucherGuid} {
+        allow read: if isViewerOrAbove();
+        allow write: if isPcAgent();
+      }
+
+      // Two-phase safety gate: mobile owner can create/edit pending staging drafts only
+      match /staging_vouchers/{clientTxId} {
+        allow read: if isViewerOrAbove();
+        allow create: if isOwner()
+                      && request.resource.data.status == 'pending_pc_review'
+                      && request.resource.data.createdBy == request.auth.uid;
+        allow update: if isPcAgent()
+                      || (isOwner()
+                          && resource.data.status in ['pending_pc_review', 'rejected', 'sync_failed']
+                          && request.resource.data.status == 'pending_pc_review');
+        allow delete: if isOwner() && resource.data.status == 'pending_pc_review';
+      }
+
+      match /scanned_docs/{docId} {
+        allow read: if isViewerOrAbove();
+        allow create: if isOwner() || isPcAgent();
+        allow update, delete: if isPcAgent() || isOwner();
+      }
+
+      match /sync_audit/{logId} {
+        allow read: if isOwner() || isPcAgent();
+        allow write: if isPcAgent();
+      }
+    }
+  }
+}
